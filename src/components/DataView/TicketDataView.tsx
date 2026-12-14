@@ -48,6 +48,14 @@ const TicketDataView = (props: any) => {
           </div>
           <div className="bg-slate-50 p-1 rounded">
             <FormInline>
+              <FormLabel className="" htmlFor="subject">
+                MTTR
+              </FormLabel>
+              <div className="">: {datas?.mttr}</div>
+            </FormInline>
+          </div>
+          <div className="bg-slate-50 p-1 rounded">
+            <FormInline>
               <FormLabel className="" htmlFor="complaint_time">
                 Complaint Time
               </FormLabel>

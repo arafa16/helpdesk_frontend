@@ -29,6 +29,8 @@ const TicketTable = (props: any) => {
       .padStart(2, "0")}`;
   }
 
+  console.log(datas, "datas");
+
   return (
     <div className="grid grid-cols-12 mt-5 box text-xs">
       {/* BEGIN: Inbox Content */}
@@ -161,7 +163,7 @@ const TicketTable = (props: any) => {
                             }
                             return sum;
                           }, 0)
-                          .toFixed(1) > 6
+                          .toFixed(1) > (data?.mttr !== null ? data?.mttr : 6)
                           ? "bg-red-500 text-white"
                           : "bg-green-500 text-white"
                       }`}
@@ -198,7 +200,8 @@ const TicketTable = (props: any) => {
                       </span>
                     </div>
                     <div className="pl-10 truncate sm:pl-10 2xl:pl-20">
-                      {dayjs(data?.complaint_time).format("YYYY-MM-DD HH:mm")}
+                      {data?.complaint_time &&
+                        dayjs(data?.complaint_time).format("YYYY-MM-DD HH:mm")}
                     </div>
                     <div className="ml-auto truncate">
                       <span className={clsx(["ml-1 truncate"])}>
